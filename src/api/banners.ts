@@ -6,7 +6,9 @@ import { imageUrl } from '../utils/imageUrl.ts'
 
 export async function getBanners() {
   const rows = await request<Banner[]>('banners', { signed: false, params: { banners_location: 'main' } })
-  if (!Array.isArray(rows)) throw Error('Invalid banner response')
+  if (!Array.isArray(rows)) {
+    throw Error('Invalid banner response')
+  }
   return rows.filter(Boolean).map(row => ({
     ...row,
     mobile_banner: imageUrl(row.mobile_banner),

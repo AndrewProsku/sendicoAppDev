@@ -8,10 +8,18 @@ export function useBanners() {
   const [attempt,setAttempt] = useState(0)
   useEffect(() => {
     let active = true
-    getBanners().then(data => { if(active) setItems(data) })
+    getBanners().then(data => {
+      if (active) {
+        setItems(data)
+      }
+    })
       .catch(error => {
-        if (__DEV__) console.warn('[banners]', error instanceof Error ? error.message : 'Request failed')
-        if (active) setFailed(true)
+        if (__DEV__) {
+          console.warn('[banners]', error instanceof Error ? error.message : 'Request failed')
+        }
+        if (active) {
+          setFailed(true)
+        }
       })
     return () => { active = false }
   }, [attempt])

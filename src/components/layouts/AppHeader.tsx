@@ -1,3 +1,4 @@
+import { LocaleSelect } from './LocaleSelect'
 import { View } from 'react-native'
 import { AppLogo } from '../AppLogo'
 import { AppSearchBar } from '../AppSearchBar'
@@ -8,8 +9,9 @@ export function AppHeader() {
   return (
     <View style={{ gap: 16 }}>
       <AppHeaderTopBar />
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
         <AppLogo />
+        <LocaleSelect />
         <SignInButton />
       </View>
       <AppSearchBar />

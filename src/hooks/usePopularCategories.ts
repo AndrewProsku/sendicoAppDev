@@ -10,10 +10,16 @@ export function usePopularCategories() {
   useEffect(() => {
     let active = true
     getPopularCategories().then(data => {
-      if (active) setItems(data)
+      if (active) {
+        setItems(data)
+      }
     }).catch(error => {
-      if (__DEV__) console.warn('[categories]', error.message)
-      if (active) setFailed(true)
+      if (__DEV__) {
+        console.warn('[categories]', error.message)
+      }
+      if (active) {
+        setFailed(true)
+      }
     })
     return () => { active = false }
   }, [attempt])

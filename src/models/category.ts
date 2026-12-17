@@ -1,4 +1,4 @@
-type Translation = Partial<Record<'ru' | 'en', string>>
+type Translation = Partial<Record<string, string>>
 
 export interface Category {
   slug: string

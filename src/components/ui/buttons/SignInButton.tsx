@@ -1,6 +1,9 @@
+import { useLanguage } from '@/i18n/LanguageProvider'
 import { Button } from 'react-native-paper'
-import { openWebsite } from '@/utils/openWebsite'
+import { useOpenWebsite } from '@/utils/openWebsite'
 
 export function SignInButton() {
-  return <Button mode="contained" onPress={()=>openWebsite('/personal/login')}>Войти</Button>
+  const { t } = useLanguage()
+  const openWebsite = useOpenWebsite()
+  return <Button mode="contained" onPress={()=>openWebsite('/personal/login')}>{t('pages/layouts/app.login')}</Button>
 }
